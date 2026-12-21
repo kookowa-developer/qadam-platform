@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { usePathname } from 'next/navigation'
 import { STORAGE_KEYS, readStorage, writeStorage } from '@/lib/data/storage'
 import { en } from './en'
 import { ru } from './ru'
@@ -49,6 +50,23 @@ export function formatMessage(template: string, params: Record<string, string | 
   )
 }
 
+function titleForPath(pathname: string, dict: Dictionary): string {
+  if (pathname === '/login') return `${dict.auth.titleLogin} · QADAM`
+  if (pathname === '/register') return `${dict.auth.titleRegister} · QADAM`
+
+  const appRoutes: Array<[string, string]> = [
+    ['/app/admin', dict.nav.admin],
+    ['/app/check', dict.nav.check],
+    ['/app/database', dict.nav.database],
+    ['/app/history', dict.nav.history],
+    ['/app/live', dict.nav.live],
+    ['/app/settings', dict.nav.settings],
+    ['/app', dict.nav.dashboard],
+  ]
+  const match = appRoutes.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+  return match ? `${match[1]} · QADAM` : dict.meta.title
+}
+
 interface I18nContextValue {
   lang: Language
   t: Dictionary
@@ -60,6 +78,7 @@ const I18nContext = createContext<I18nContextValue | null>(null)
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>('uz')
+  const pathname = usePathname()
 
   useEffect(() => {
     const stored = readStorage<unknown>(STORAGE_KEYS.lang, 'uz')
@@ -69,8 +88,20 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    document.documentElement.lang = lang
-  }, [lang])
+    const dict = dictionaries[lang]
+    const apply = () => {
+      document.documentElement.lang = lang
+      document.title = titleForPath(pathname ?? '/', dict)
+      const description = document.querySelector('meta[name="description"]')
+      if (description) {
+        description.setAttribute('content', dict.meta.description)
+      }
+    }
+    apply()
+    // Next's metadata update can overwrite document.title during hydration.
+    const timer = window.setTimeout(apply, 0)
+    return () => window.clearTimeout(timer)
+  }, [lang, pathname])
 
   const setLang = useCallback((next: Language) => {
     setLangState(next)
