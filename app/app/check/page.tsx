@@ -2,11 +2,14 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { CheckView } from '@/components/app/CheckView'
 import { Skeleton } from '@/components/ui/skeleton'
-import { uz } from '@/lib/i18n/uz'
+import { getServerDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: uz.nav.check,
-  description: uz.check.subtitle,
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getServerDictionary()
+  return {
+    title: dict.nav.check,
+    description: dict.check.subtitle,
+  }
 }
 
 export default function CheckPage() {

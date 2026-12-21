@@ -76,6 +76,10 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null)
 
+function persistLangCookie(lang: Language) {
+  document.cookie = `qadam_lang=${lang}; path=/; max-age=31536000; samesite=lax`
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>('uz')
   const pathname = usePathname()
@@ -84,6 +88,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const stored = readStorage<unknown>(STORAGE_KEYS.lang, 'uz')
     if (isLanguage(stored) && stored !== 'uz') {
       setLangState(stored)
+      persistLangCookie(stored)
     }
   }, [])
 
@@ -106,6 +111,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((next: Language) => {
     setLangState(next)
     writeStorage(STORAGE_KEYS.lang, next)
+    persistLangCookie(next)
     document.documentElement.lang = next
   }, [])
 

@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import { SettingsView } from '@/components/app/SettingsView'
-import { uz } from '@/lib/i18n/uz'
+import { getServerDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: uz.nav.settings,
-  description: uz.settings.subtitle,
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getServerDictionary()
+  return {
+    title: dict.nav.settings,
+    description: dict.settings.subtitle,
+  }
 }
 
 export default function SettingsPage() {

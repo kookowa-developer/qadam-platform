@@ -12,6 +12,7 @@ export const en: Dictionary = {
   },
   common: {
     appName: 'QADAM',
+    selected: 'selected',
     loading: 'Loading...',
     cancel: 'Cancel',
     confirm: 'Confirm',

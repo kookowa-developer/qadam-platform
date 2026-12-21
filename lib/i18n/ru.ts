@@ -12,6 +12,7 @@ export const ru: Dictionary = {
   },
   common: {
     appName: 'QADAM',
+    selected: 'выбран',
     loading: 'Загрузка...',
     cancel: 'Отмена',
     confirm: 'Подтвердить',

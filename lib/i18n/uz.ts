@@ -10,6 +10,7 @@ export const uz = {
   },
   common: {
     appName: 'QADAM',
+    selected: 'tanlangan',
     loading: 'Yuklanmoqda...',
     cancel: 'Bekor qilish',
     confirm: 'Tasdiqlash',

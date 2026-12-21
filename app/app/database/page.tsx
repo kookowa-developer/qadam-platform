@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import { DatabaseView } from '@/components/app/DatabaseView'
-import { uz } from '@/lib/i18n/uz'
+import { getServerDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: uz.nav.database,
-  description: uz.database.subtitle,
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getServerDictionary()
+  return {
+    title: dict.nav.database,
+    description: dict.database.subtitle,
+  }
 }
 
 export default function DatabasePage() {

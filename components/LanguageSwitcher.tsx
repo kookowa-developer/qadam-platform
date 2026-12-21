@@ -47,7 +47,7 @@ export function LanguageSwitcher({ className, align = 'end', compact = false }: 
             >
               <span className="flex-1">{LANGUAGE_LABELS[item]}</span>
               {item === lang && <Check className="size-4 text-primary" aria-hidden />}
-              <span className="sr-only">{item === lang ? t.nav.language : ''}</span>
+              <span className="sr-only">{item === lang ? ` (${t.common.selected})` : ''}</span>
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>

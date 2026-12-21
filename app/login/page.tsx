@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import { AuthShell } from '@/components/auth/AuthShell'
 import { LoginForm } from '@/components/auth/LoginForm'
-import { uz } from '@/lib/i18n/uz'
+import { getServerDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: uz.auth.titleLogin,
-  description: uz.auth.subtitleLogin,
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getServerDictionary()
+  return {
+    title: dict.auth.titleLogin,
+    description: dict.auth.subtitleLogin,
+  }
 }
 
 export default function LoginPage() {

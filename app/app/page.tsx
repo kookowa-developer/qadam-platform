@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import { DashboardView } from '@/components/app/DashboardView'
-import { uz } from '@/lib/i18n/uz'
+import { getServerDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: uz.nav.dashboard,
-  description: uz.dashboard.subtitle,
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getServerDictionary()
+  return {
+    title: dict.nav.dashboard,
+    description: dict.dashboard.subtitle,
+  }
 }
 
 export default function DashboardPage() {

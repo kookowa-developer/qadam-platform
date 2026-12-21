@@ -2,11 +2,14 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { LiveAnalysisView } from '@/components/app/LiveAnalysisView'
 import { Skeleton } from '@/components/ui/skeleton'
-import { uz } from '@/lib/i18n/uz'
+import { getServerDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: uz.nav.live,
-  description: uz.live.subtitle,
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getServerDictionary()
+  return {
+    title: dict.nav.live,
+    description: dict.live.subtitle,
+  }
 }
 
 export default function LivePage() {

@@ -73,7 +73,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-border/60 pt-6 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:pr-24">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border/60 pt-6 pb-16 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-0">
           <p className="max-w-3xl">{t.landing.footer.note}</p>
           <p className="shrink-0 font-mono">{format(t.landing.footer.rights, { year })}</p>
         </div>
