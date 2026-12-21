@@ -4,6 +4,7 @@ import { Check, Globe2 } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
@@ -36,18 +37,20 @@ export function LanguageSwitcher({ className, align = 'end', compact = false }: 
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align={align} className="min-w-44 border border-border bg-popover/95 backdrop-blur-xl">
-        <DropdownMenuLabel>{t.nav.language}</DropdownMenuLabel>
-        {LANGUAGES.map((item: Language) => (
-          <DropdownMenuItem
-            key={item}
-            onClick={() => setLang(item)}
-            className="cursor-pointer gap-2 focus:bg-accent"
-          >
-            <span className="flex-1">{LANGUAGE_LABELS[item]}</span>
-            {item === lang && <Check className="size-4 text-primary" aria-hidden />}
-            <span className="sr-only">{item === lang ? t.nav.language : ''}</span>
-          </DropdownMenuItem>
-        ))}
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{t.nav.language}</DropdownMenuLabel>
+          {LANGUAGES.map((item: Language) => (
+            <DropdownMenuItem
+              key={item}
+              onClick={() => setLang(item)}
+              className="cursor-pointer gap-2 focus:bg-accent"
+            >
+              <span className="flex-1">{LANGUAGE_LABELS[item]}</span>
+              {item === lang && <Check className="size-4 text-primary" aria-hidden />}
+              <span className="sr-only">{item === lang ? t.nav.language : ''}</span>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )
